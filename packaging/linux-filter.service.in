@@ -1,0 +1,34 @@
+[Unit]
+Description=Linux Filter XDP packet protection
+Documentation=file://@CMAKE_INSTALL_FULL_DATADIR@/doc/linux-filter/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+Environment=LINUX_FILTER_LISTEN=127.0.0.1
+Environment=LINUX_FILTER_PORT=8787
+EnvironmentFile=-@CMAKE_INSTALL_FULL_SYSCONFDIR@/linux-filter/linux-filter.env
+ExecStart=@CMAKE_INSTALL_FULL_SBINDIR@/linux-filterd \
+  --config @CMAKE_INSTALL_FULL_SYSCONFDIR@/linux-filter/config.json \
+  --bpf-object @CMAKE_INSTALL_FULL_LIBDIR@/linux-filter/filter_xdp.bpf.o \
+  --web-dir @CMAKE_INSTALL_FULL_DATADIR@/linux-filter/web \
+  --listen ${LINUX_FILTER_LISTEN} \
+  --port ${LINUX_FILTER_PORT}
+ExecStopPost=@CMAKE_INSTALL_FULL_SBINDIR@/linux-filterd \
+  --config @CMAKE_INSTALL_FULL_SYSCONFDIR@/linux-filter/config.json \
+  --detach
+Restart=on-failure
+RestartSec=2
+AmbientCapabilities=CAP_BPF CAP_NET_ADMIN CAP_PERFMON
+CapabilityBoundingSet=CAP_BPF CAP_NET_ADMIN CAP_PERFMON
+LimitMEMLOCK=infinity
+NoNewPrivileges=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=@CMAKE_INSTALL_FULL_SYSCONFDIR@/linux-filter
+ReadWritePaths=/var/lib/linux-filter/geoip2
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

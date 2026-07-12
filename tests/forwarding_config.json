@@ -1,0 +1,94 @@
+{
+  "a2s_ban_seconds": 600,
+  "a2s_enabled": true,
+  "a2s_global_pps": 15000,
+  "a2s_per_ip_pps": 600,
+  "adaptive_protection": {
+    "a2s_per_ip_pps": 20,
+    "a2s_pps": 3500,
+    "baseline_violation_pps": 10000,
+    "enabled": true,
+    "hold_seconds": 600,
+    "qconnect_attempts": 3,
+    "qconnect_pps": 1000
+  },
+  "blacklist": [],
+  "drop_all_udp": false,
+  "drop_ipv4_fragments": true,
+  "enabled": true,
+  "generation": 77,
+  "interface": "lf-gw0",
+  "large_packet_bytes": 1265,
+  "max_bytes_per_sec": 10485760,
+  "max_large_packets_per_sec": 120,
+  "max_packets_per_sec": 2000,
+  "port_forwarding": {
+    "allocation_attempts": 8,
+    "enabled": true,
+    "interfaces": [
+      "lf-gw1"
+    ],
+    "rules": [
+      {
+        "backend_ip": "10.20.0.2",
+        "backend_port": 27016,
+        "bind_ip": "0.0.0.0",
+        "bind_port": 27015,
+        "enabled": true,
+        "protocol": "udp"
+      },
+      {
+        "backend_ip": "10.20.0.2",
+        "backend_port": 27016,
+        "bind_ip": "0.0.0.0",
+        "bind_port": 27015,
+        "enabled": true,
+        "protocol": "tcp"
+      }
+    ],
+    "source_port_max": 40999,
+    "source_port_min": 40000,
+    "tcp_timeout_seconds": 3600,
+    "udp_timeout_seconds": 120
+  },
+  "port_max": 27015,
+  "port_min": 27015,
+  "qconnect_attempts": 3,
+  "qconnect_ban_seconds": 1800,
+  "qconnect_enabled": false,
+  "qconnect_game_mode": "csgo",
+  "qconnect_default_deny": false,
+  "qconnect_allow_hours": 6,
+  "overview_stats_enabled": true,
+  "qconnect_flood_pps": 70,
+  "qconnect_flood_window_ms": 10000,
+  "qconnect_delay_min_ms": 0,
+  "qconnect_delay_max_ms": 5000,
+  "query_cache": {
+    "active_probe_enabled": false,
+    "challenge_required": true,
+    "enabled": false,
+    "endpoints": [],
+    "global_reply_bytes_per_sec": 33554432,
+    "info_hard_ttl_ms": 5000,
+    "info_interval_ms": 1000,
+    "max_concurrent_probes": 64,
+    "player_hard_ttl_ms": 3000,
+    "player_interval_ms": 1000,
+    "probe_timeout_ms": 500,
+    "rules_hard_ttl_ms": 60000,
+    "rules_interval_ms": 10000,
+    "source_reply_bytes_per_sec": 1048576,
+    "tx_enabled": true
+  },
+  "packet_capture": {
+    "enabled": true,
+    "port": 27015,
+    "max_events": 1000
+  },
+  "rate_ban_seconds": 3600,
+  "schema_version": 2,
+  "whitelist": [],
+  "whitelist_only": false,
+  "xdp_mode": "generic"
+}

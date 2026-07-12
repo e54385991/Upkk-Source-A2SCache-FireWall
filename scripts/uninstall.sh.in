@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ ${EUID} -ne 0 ]]; then
+  echo "请使用 root 运行: sudo $0" >&2
+  exit 1
+fi
+
+purge=0
+if [[ ${1:-} == "--purge" ]]; then
+  purge=1
+fi
+
+systemctl disable --now linux-filter.service 2>/dev/null || true
+rm -f "@CMAKE_INSTALL_PREFIX@/lib/systemd/system/linux-filter.service"
+rm -f "@CMAKE_INSTALL_FULL_SBINDIR@/linux-filterd"
+rm -rf "@CMAKE_INSTALL_FULL_LIBDIR@/linux-filter"
+rm -rf "@CMAKE_INSTALL_FULL_DATADIR@/linux-filter" "@CMAKE_INSTALL_FULL_DOCDIR@"
+systemctl daemon-reload
+
+if [[ ${purge} -eq 1 ]]; then
+  rm -rf "@CMAKE_INSTALL_FULL_SYSCONFDIR@/linux-filter"
+  rm -rf "/var/lib/linux-filter"
+  echo "Linux Filter、配置及 GeoIP2 数据库已删除。"
+else
+  echo "Linux Filter 已卸载；配置和 GeoIP2 数据库已保留。"
+fi
+
+rm -rf "@CMAKE_INSTALL_FULL_LIBEXECDIR@/linux-filter"

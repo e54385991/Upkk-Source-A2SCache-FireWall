@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#07111f">
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta name="linux-filter-ui-version" content="12-maxplayers-i18n">
+    <title>Upkk Source Engine Firewall</title>
+    <link rel="stylesheet" href="/styles.css?v=12-maxplayers-i18n">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#dashboard" aria-label="Upkk Source Engine Firewall 首页">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" role="img">
+              <path d="M12 2.5 20 6v5.6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6l8-3.5Z"></path>
+              <path d="m8.6 12 2.1 2.1 4.8-5"></path>
+            </svg>
+          </span>
+          <span>
+            <strong>Upkk Source Engine Firewall</strong>
+            <small>基于深度包检测的防护</small>
+          </span>
+        </a>
+
+        <nav class="main-nav" aria-label="主导航">
+          <button class="nav-item is-active" type="button" data-view-target="dashboard">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"></path></svg>
+            <span>运行概览</span>
+          </button>
+          <button class="nav-item" type="button" data-view-target="protection">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"></path><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.6v-.2h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1Z"></path></svg>
+            <span>基础/端口防护</span>
+          </button>
+          <button class="nav-item" type="button" data-view-target="cs2">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20 6v5.6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6l8-3.5Z"></path><path d="M8 12h8M12 8v8"></path></svg>
+            <span>CS2 防护</span>
+          </button>
+          <button class="nav-item" type="button" data-view-target="dpi">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"></path></svg>
+            <span>DPI/地域防护</span>
+          </button>
+          <button class="nav-item" type="button" data-view-target="cache">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v10H4z"></path><path d="M8 11h8M8 14h5"></path></svg>
+            <span>A2S 缓存</span>
+          </button>
+          <button class="nav-item" type="button" data-view-target="forwarding">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h12M12 3l4 4-4 4M20 17H8M12 13l-4 4 4 4"></path></svg>
+            <span>端口转发</span>
+          </button>
+          <button class="nav-item" type="button" data-view-target="capture">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h3l2-5 4 10 2-5h7"></path></svg>
+            <span>实时抓包</span>
+          </button>
+          <button class="nav-item" type="button" data-view-target="lists">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"></path><path d="m3.5 6 1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"></path></svg>
+            <span>访问名单</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-status">
+          <span class="status-dot" id="sidebarStatusDot"></span>
+          <span>
+            <strong id="sidebarStatusText">正在连接</strong>
+            <small id="sidebarStatusDetail">等待服务响应</small>
+          </span>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="topbar-heading">
+            <p class="eyebrow">网络防护控制台</p>
+            <h1 id="pageTitle">运行概览</h1>
+          </div>
+          <div class="topbar-actions">
+            <div class="language-picker" role="group" aria-label="Language">
+              <button type="button" data-language="zh">中文</button>
+              <button type="button" data-language="en">EN</button>
+            </div>
+            <span class="last-updated" id="lastUpdated">尚未同步</span>
+            <button class="icon-button" id="refreshButton" type="button" title="立即刷新" aria-label="立即刷新">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6v5h-5"></path><path d="M19 11a7.5 7.5 0 1 0 .2 3.7"></path></svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="content-wrap">
+          <section class="view is-active" id="view-dashboard" data-view="dashboard">
+            <div class="hero-panel panel">
+              <div class="hero-copy">
+                <span class="health-badge" id="healthBadge"><span></span>状态检测中</span>
+                <h2 id="heroTitle">正在读取过滤引擎状态</h2>
+                <p id="heroDescription">控制台会自动同步实时吞吐、拦截数据与当前防护策略。</p>
+              </div>
+              <div class="hero-orbit" aria-hidden="true">
+                <div class="orbit-ring"></div>
+                <div class="orbit-core">
+                  <svg viewBox="0 0 24 24"><path d="M12 2.5 20 6v5.6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6l8-3.5Z"></path><path d="m8.6 12 2.1 2.1 4.8-5"></path></svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="stats-grid" aria-label="实时统计">
+              <article class="stat-card panel">
+                <div class="stat-icon cyan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V9M10 18V5M16 18v-7M22 18H2"></path></svg></div>
+                <div><span>当前包速率</span><strong id="statPps">—</strong><small>packets / 秒</small></div>
+              </article>
+              <article class="stat-card panel">
+                <div class="stat-icon blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"></path></svg></div>
+                <div><span>当前带宽</span><strong id="statBps">—</strong><small>实时入站流量</small></div>
+              </article>
+              <article class="stat-card panel">
+                <div class="stat-icon green"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"></path></svg></div>
+                <div><span>累计放行</span><strong id="statPassed">—</strong><small>已通过数据包</small></div>
+              </article>
+              <article class="stat-card panel">
+                <div class="stat-icon red"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></div>
+                <div><span>累计拦截</span><strong id="statDropped">—</strong><small>已丢弃数据包</small></div>
+              </article>
+              <article class="stat-card panel">
+                <div class="stat-icon amber"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 17h.01"></path><path d="M10.3 3.9 2.8 17a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"></path></svg></div>
+                <div><span>活跃封禁</span><strong id="statBans">—</strong><small>当前来源地址</small></div>
+              </article>
+              <article class="stat-card panel">
+                <div class="stat-icon violet"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></div>
+                <div><span>运行时间</span><strong id="statUptime">—</strong><small>服务持续运行</small></div>
+              </article>
+              <article class="stat-card panel">
+                <div class="stat-icon blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></div>
+                <div><span>转发到后端</span><strong id="statForwardIn">—</strong><small>累计数据包</small></div>
+              </article>
+              <article class="stat-card panel">
+                <div class="stat-icon green"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"></path></svg></div>
+                <div><span>回程到客户端</span><strong id="statForwardOut">—</strong><small>累计数据包</small></div>
+              </article>
+              <article class="stat-card panel" data-overview-stat>
+                <div class="stat-icon blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12h10M12 7l5 5-5 5"></path><circle cx="12" cy="12" r="9"></circle></svg></div>
+                <div><span>活跃 QConnect IP</span><strong id="statQconnectActive">—</strong><small>最近 60 秒</small></div>
+              </article>
+              <article class="stat-card panel" data-overview-stat>
+                <div class="stat-icon violet"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 12h8M12 8v8"></path></svg></div>
+                <div><span>活跃 A2S IP</span><strong id="statA2sActive">—</strong><small>最近 60 秒</small></div>
+              </article>
+            </div>
+
+            <div class="dashboard-grid">
+              <article class="panel detail-panel">
+                <div class="panel-heading">
+                  <div><p class="section-kicker">LIVE TRAFFIC</p><h3>实时负载</h3></div>
+                  <span class="live-pill"><span></span>实时</span>
+                </div>
+                <div class="meter-group">
+                  <div class="meter-row">
+                    <div class="meter-label"><span>数据包速率</span><strong id="meterPpsText">—</strong></div>
+                    <div class="meter-track"><i id="meterPpsBar"></i></div>
+                  </div>
+                  <div class="meter-row">
+                    <div class="meter-label"><span>字节速率</span><strong id="meterBpsText">—</strong></div>
+                    <div class="meter-track"><i id="meterBpsBar"></i></div>
+                  </div>
+                  <div class="meter-row">
+                    <div class="meter-label"><span>大包速率</span><strong id="meterLargeText">—</strong></div>
+                    <div class="meter-track"><i id="meterLargeBar"></i></div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="panel detail-panel">
+                <div class="panel-heading">
+                  <div><p class="section-kicker">POLICY</p><h3>策略摘要</h3></div>
+                  <button class="text-button" type="button" data-view-target="protection">管理配置</button>
+                </div>
+                <dl class="policy-list">
+                  <div><dt>监听网卡</dt><dd id="summaryInterface">—</dd></div>
+                  <div><dt>保护端口</dt><dd id="summaryPorts">—</dd></div>
+                  <div><dt>A2S 防护</dt><dd id="summaryA2s" class="state-text">—</dd></div>
+                  <div><dt>QConnect 防护</dt><dd id="summaryQconnect" class="state-text">—</dd></div>
+                  <div><dt>自适应模式</dt><dd id="summaryAdaptive" class="state-text">—</dd></div>
+                  <div><dt>查询缓存</dt><dd id="summaryCache" class="state-text">—</dd></div>
+                  <div><dt>XDP 端口转发</dt><dd id="summaryForwarding" class="state-text">—</dd></div>
+                </dl>
+              </article>
+            </div>
+
+            <article class="panel detail-panel overview-panel" id="queryOverviewPanel">
+              <div class="panel-heading">
+                <div><p class="section-kicker">QUERY SOURCES</p><h3>查询来源排行（前 15）</h3></div>
+                <span class="live-pill"><span></span>每 5 秒汇总</span>
+              </div>
+              <div class="overview-table-wrap">
+                <table class="overview-table">
+                  <thead><tr><th>来源 IP</th><th>A2S 查询</th><th>QConnect 查询</th><th>总次数</th><th>最后出现</th></tr></thead>
+                  <tbody id="overviewTopRows"><tr><td colspan="5" class="overview-empty">等待统计数据</td></tr></tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="panel detail-panel runtime-overview-panel" id="runtimeOverviewPanel">
+              <div class="panel-heading">
+                <div><p class="section-kicker">LEGACY LIVE STATUS</p><h3>实时防护数据</h3></div>
+                <span class="live-pill"><span></span>每 2 秒</span>
+              </div>
+              <dl class="runtime-summary-grid">
+                <div><dt>A2S 查询</dt><dd id="liveA2sInput">—</dd><small id="liveA2sAfter">过滤后 —</small></div>
+                <div><dt>QConnect 连接</dt><dd id="liveQconnectInput">—</dd><small id="liveQconnectAfter">过滤后 —</small></div>
+                <div><dt>查询保护</dt><dd id="liveA2sProtection">—</dd><small>A2S 策略状态</small></div>
+                <div><dt>连接保护</dt><dd id="liveQconnectProtection">—</dd><small id="liveQconnectMode">CS2</small></div>
+                <div><dt>PPS 输入 / 丢弃 / 放行</dt><dd id="livePps">—</dd><small id="liveDropPercent">过滤 —</small></div>
+                <div><dt>名单状态</dt><dd id="liveLists">—</dd><small id="liveBanCount">临时封禁 —</small></div>
+                <div class="runtime-container-row"><dt>数据容器</dt><dd id="liveContainers">A2S — / AutoProtect — / QConnect — / ClientIPPack —</dd></div>
+              </dl>
+            </article>
+          </section>
+
+          <section class="view" id="view-config" data-view="config">
+            <div id="configForm">
+              <div class="section-toolbar">
+                <div>
+                  <p>调整后点击保存，过滤引擎将应用新策略。</p>
+                  <span class="dirty-state" id="dirtyState">配置已同步</span>
+                </div>
+                <button class="primary-button" id="saveConfigButton" type="button" disabled>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h12l2 2v16H5z"></path><path d="M8 3v6h8V3M8 21v-7h8v7"></path></svg>
+                  <span>保存并应用</span>
+                </button>
+              </div>
+              <form id="protectionForm" class="page-config-form" novalidate></form>
+              <form id="cs2Form" class="page-config-form" novalidate></form>
+              <form id="dpiForm" class="page-config-form" novalidate></form>
+              <form id="cacheForm" class="page-config-form" novalidate></form>
+              <form id="forwardingForm" class="page-config-form" novalidate></form>
+
+              <article class="panel form-panel" data-config-page="protection">
+                <div class="form-panel-header">
+                  <span class="section-icon cyan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path><circle cx="8" cy="7" r="1.5"></circle><circle cx="15" cy="12" r="1.5"></circle><circle cx="10" cy="17" r="1.5"></circle></svg></span>
+                  <div><h2>基础设置</h2><p>定义监听网卡、UDP 端口范围与全局工作模式。</p></div>
+                </div>
+                <div class="form-grid four-columns">
+                  <label class="field full-on-mobile">
+                    <span>监听网卡</span>
+                    <input name="interface" type="text" placeholder="例如 eth0" autocomplete="off" required>
+                    <small>填写 Linux 网络接口名称</small>
+                  </label>
+                  <label class="field">
+                    <span>XDP 工作模式</span>
+                    <select name="xdp_mode" required>
+                      <option value="auto">自动（优先 Native）</option>
+                      <option value="native">仅 Native</option>
+                      <option value="generic">Generic 兼容模式</option>
+                    </select>
+                    <small>生产环境推荐 Native</small>
+                  </label>
+                  <label class="field full-on-mobile">
+                    <span>PPS / 速率计算作用域</span>
+                    <select name="rate_calculation_mode" required>
+                      <option value="per_endpoint">按公开端点（目标 IP + 端口）</option>
+                      <option value="per_port">按目标端口</option>
+                      <option value="global">全部保护端口汇总</option>
+                    </select>
+                    <small>统一应用于通用、A2S、QConnect 与自适应攻击统计</small>
+                  </label>
+                  <label class="field">
+                    <span>起始端口</span>
+                    <input name="port_min" type="number" min="1" max="65535" step="1" required>
+                  </label>
+                  <label class="field">
+                    <span>结束端口</span>
+                    <input name="port_max" type="number" min="1" max="65535" step="1" required>
+                  </label>
+                </div>
+                <div class="switch-grid">
+                  <label class="switch-card">
+                    <span><strong>启用过滤引擎</strong><small>关闭后不再执行数据包防护</small></span>
+                    <input name="enabled" type="checkbox"><i aria-hidden="true"></i>
+                  </label>
+                  <label class="switch-card danger-switch">
+                    <span><strong>丢弃全部 UDP</strong><small>保护端口内的 UDP 将全部拒绝</small></span>
+                    <input name="drop_all_udp" type="checkbox"><i aria-hidden="true"></i>
+                  </label>
+                  <label class="switch-card">
+                    <span><strong>仅允许白名单</strong><small>名单外的来源地址全部拒绝</small></span>
+                    <input name="whitelist_only" type="checkbox"><i aria-hidden="true"></i>
+                  </label>
+                  <label class="switch-card">
+                    <span><strong>丢弃后续 IPv4 分片</strong><small>防止分片绕过；可能影响合法分片流量</small></span>
+                    <input name="drop_ipv4_fragments" type="checkbox"><i aria-hidden="true"></i>
+                  </label>
+                  <label class="switch-card">
+                    <span><strong>查询运行概览</strong><small>统计活跃 A2S/QConnect IP 与来源排行；关闭可减少 XDP map 更新和 API 枚举</small></span>
+                    <input name="overview_stats_enabled" type="checkbox"><i aria-hidden="true"></i>
+                  </label>
+                </div>
+              </article>
+
+              <article class="panel form-panel" data-config-page="protection">
+                <div class="form-panel-header with-switch">
+                  <span class="section-icon amber"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></span>
+                  <div><h2>端口速率防护</h2><p>按来源 IP、目标 IP、目标端口独立计数；最多 64 条规则。</p></div>
+                  <label class="compact-switch"><input name="port_rate_enabled" type="checkbox"><i aria-hidden="true"></i><span>启用</span></label>
+                </div>
+                <div class="forward-runtime-status" id="portRateRuntimeStatus">
+                  <div><strong id="portRateRuntimeState">等待运行状态</strong><small>内核 LRU 来源窗口</small></div>
+                  <dl><div><dt>规则</dt><dd id="portRateRuleCount">—</dd></div><div><dt>活动窗口</dt><dd id="portRateActiveWindows">—</dd></div><div><dt>丢弃 / 封禁</dt><dd id="portRateDrops">—</dd></div></dl>
+                </div>
+                <div class="endpoint-heading">
+                  <div><h3>端口规则</h3><p>端口可填写单个值或范围，例如 27015, 27020-27025；启用规则之间不能重叠。</p></div>
+                  <div class="rule-actions"><button class="secondary-button" id="importPortRateButton" type="button">导入</button><button class="secondary-button" id="exportPortRateButton" type="button">导出</button><button class="secondary-button" id="addPortRateRuleButton" type="button">添加规则</button><input id="importPortRateFile" type="file" accept="application/json,.json" hidden></div>
+                </div>
+                <div class="endpoint-list" id="portRateRuleList"></div>
+              </article>
+
+              <article class="panel form-panel" id="portForwardingPanel" data-config-page="forwarding">
+                <div class="form-panel-header with-switch">
+                  <span class="section-icon blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h12M12 3l4 4-4 4M20 17H8M12 13l-4 4 4 4"></path></svg></span>
+                  <div><h2>XDP/TC 内核端口转发</h2><p>XDP 先完成防火墙与缓存；可选择双网卡 xdp_route，或兼容本机/远端后端的 tc_nat。</p></div>
+                  <label class="compact-switch"><input name="forwarding_enabled" type="checkbox"><i aria-hidden="true"></i><span>启用</span></label>
+                </div>
+                <div class="form-grid four-columns">
+                  <label class="field full-on-mobile"><span>额外 XDP 网卡</span><input name="forwarding_interfaces" type="text" placeholder="例如 eth1, eth2" autocomplete="off"><small>逗号分隔；用于后端回程，主网卡无需重复填写</small></label>
+                  <label class="field"><span>源端口池起点</span><input name="forwarding_source_port_min" type="number" min="1" max="65535" step="1" required></label>
+                  <label class="field"><span>源端口池终点</span><input name="forwarding_source_port_max" type="number" min="1" max="65535" step="1" required></label>
+                  <label class="field"><span>分配尝试次数</span><input name="forwarding_allocation_attempts" type="number" min="1" max="8" step="1" required><small>越小越快；端口池足够大时推荐 8</small></label>
+                  <label class="field"><span>UDP 状态超时</span><div class="input-suffix"><input name="forwarding_udp_timeout_seconds" type="number" min="1" max="604800" step="1" required><b>秒</b></div></label>
+                  <label class="field"><span>TCP 状态超时</span><div class="input-suffix"><input name="forwarding_tcp_timeout_seconds" type="number" min="1" max="604800" step="1" required><b>秒</b></div></label>
+                </div>
+                <div class="forward-runtime-status" id="forwardRuntimeStatus">
+                  <div><strong id="forwardRuntimeState">等待运行状态</strong><small id="forwardRuntimeHint">XDP 转发不会创建 socket 监听项</small></div>
+                  <dl><div><dt>已写入规则</dt><dd id="forwardInstalledRules">—</dd></div><div><dt>活动连接</dt><dd id="forwardActiveConnections">—</dd></div><div><dt>FIB 失败</dt><dd id="forwardFibFailures">—</dd></div></dl>
+                </div>
+                <div class="endpoint-heading">
+                  <div><h3>转发规则</h3><p>最多 256 条；Bind IP + 端口 + 协议必须唯一。TCP 只走 NAT 快路径，不适用 UDP/A2S 策略。</p></div>
+                  <button class="secondary-button" id="addForwardRuleButton" type="button">添加规则</button>
+                </div>
+                <div class="endpoint-list" id="forwardRuleList"></div>
+              </article>
+
+              <article class="panel form-panel" data-config-page="cs2">
+                <div class="form-panel-header with-switch">
+                  <span class="section-icon green"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"></path><circle cx="12" cy="12" r="8"></circle></svg></span>
+                  <div><h2>A2S 查询防护</h2><p>限制服务器查询请求，抑制查询放大与高频扫描。</p></div>
+                  <label class="compact-switch"><input name="a2s_enabled" type="checkbox"><i aria-hidden="true"></i><span>启用</span></label>
+                </div>
+                <div class="form-grid four-columns">
+                  <label class="field">
+                    <span>全局速率上限</span>
+                    <div class="input-suffix"><input name="a2s_global_pps" type="number" min="0" step="1" required><b>PPS</b></div>
+                  </label>
+                  <label class="field">
+                    <span>单 IP 速率上限</span>
+                    <div class="input-suffix"><input name="a2s_per_ip_pps" type="number" min="0" step="1" required><b>PPS</b></div>
+                  </label>
+                  <label class="field">
+                    <span>封禁时长</span>
+                    <div class="input-suffix"><input name="a2s_ban_seconds" type="number" min="0" step="1" required><b>秒</b></div>
+                  </label>
+                </div>
+              </article>
+
+              <article class="panel form-panel" data-config-page="cs2">
+                <div class="form-panel-header with-switch">
+                  <span class="section-icon blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 17 10-10M8 7h9v9"></path><circle cx="12" cy="12" r="9"></circle></svg></span>
+                  <div><h2>QConnect 防护</h2><p>按时间窗口控制连接握手尝试，降低连接洪泛影响。</p></div>
+                  <label class="compact-switch"><input name="qconnect_enabled" type="checkbox"><i aria-hidden="true"></i><span>启用</span></label>
+                </div>
+                <div class="form-grid four-columns">
+                  <label class="field">
+                    <span>游戏协议</span>
+                    <select name="qconnect_game_mode"><option value="cs2">CS2（默认，520 字节 UDP 报文 / 512 字节零尾）</option><option value="csgo">CSGO（额外识别 QCONNECT）</option></select>
+                  </label>
+                  <label class="field">
+                    <span>门控丢弃次数</span>
+                    <div class="input-suffix"><input name="qconnect_attempts" type="number" min="0" step="1" required><b>次</b></div>
+                  </label>
+                  <label class="field">
+                    <span>最小连接间隔</span>
+                    <div class="input-suffix"><input name="qconnect_delay_min_ms" type="number" min="0" max="600000" step="1" required><b>毫秒</b></div>
+                    <small>小于或等于此值会重置门控计数，防止快速重放</small>
+                  </label>
+                  <label class="field">
+                    <span>最大连接间隔</span>
+                    <div class="input-suffix"><input name="qconnect_delay_max_ms" type="number" min="1" max="600000" step="1" required><b>毫秒</b></div>
+                    <small>大于或等于此值会重置门控计数</small>
+                  </label>
+                  <label class="field">
+                    <span>洪泛阈值</span>
+                    <div class="input-suffix"><input name="qconnect_flood_pps" type="number" min="0" step="1" required><b>次/窗口</b></div>
+                  </label>
+                  <label class="field">
+                    <span>洪泛检测窗口</span>
+                    <div class="input-suffix"><input name="qconnect_flood_window_ms" type="number" min="1" max="600000" step="1" required><b>毫秒</b></div>
+                  </label>
+                  <label class="field">
+                    <span>洪泛封禁时长</span>
+                    <div class="input-suffix"><input name="qconnect_ban_seconds" type="number" min="0" max="604800" step="1" required><b>秒</b></div>
+                  </label>
+                  <label class="field">
+                    <span>门控白名单时长</span>
+                    <div class="input-suffix"><input name="qconnect_allow_hours" type="number" min="1" max="8760" step="1" required><b>小时</b></div>
+                    <small>通过门控后按来源 IP 准入，默认 6 小时</small>
+                  </label>
+                </div>
+                <div class="switch-grid qconnect-switches">
+                  <label class="switch-card danger-switch">
+                    <span><strong>门控前默认拒绝 UDP</strong><small>非静态白名单来源只有 QConnect 可尝试门控；通过后才允许其他 UDP</small></span>
+                    <input name="qconnect_default_deny" type="checkbox"><i aria-hidden="true"></i>
+                  </label>
+                </div>
+              </article>
+
+              <article class="panel form-panel" data-config-page="cs2">
+                <div class="form-panel-header with-switch">
+                  <span class="section-icon amber"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"></path><circle cx="12" cy="12" r="5"></circle></svg></span>
+                  <div><h2>自适应攻击模式</h2><p>按公开 frontend 独立检测攻击，并临时收紧 A2S 与 QConnect。</p></div>
+                  <label class="compact-switch"><input name="adaptive_enabled" type="checkbox"><i aria-hidden="true"></i><span>启用</span></label>
+                </div>
+                <div class="form-grid four-columns">
+                  <label class="field"><span>A2S 触发阈值</span><div class="input-suffix"><input name="adaptive_a2s_pps" type="number" min="0" step="1" required><b>PPS</b></div></label>
+                  <label class="field"><span>QConnect 触发阈值</span><div class="input-suffix"><input name="adaptive_qconnect_pps" type="number" min="0" step="1" required><b>PPS</b></div></label>
+                  <label class="field"><span>基线违规阈值</span><div class="input-suffix"><input name="adaptive_baseline_violation_pps" type="number" min="0" step="1" required><b>PPS</b></div></label>
+                  <label class="field"><span>攻击模式保持</span><div class="input-suffix"><input name="adaptive_hold_seconds" type="number" min="1" max="604800" step="1" required><b>秒</b></div></label>
+                  <label class="field"><span>攻击期单来源 A2S</span><div class="input-suffix"><input name="adaptive_a2s_per_ip_pps" type="number" min="1" step="1" required><b>PPS</b></div></label>
+                  <label class="field"><span>攻击期 QConnect 门控</span><div class="input-suffix"><input name="adaptive_qconnect_attempts" type="number" min="0" step="1" required><b>次</b></div></label>
+                </div>
+              </article>
+
+              <article class="panel form-panel" data-config-page="cs2">
+                <div class="form-panel-header with-switch">
+                  <span class="section-icon red"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"></path><circle cx="12" cy="12" r="8"></circle></svg></span>
+                  <div><h2>CS2 托底与信任等级</h2><p>过滤后流量仍超阈值时自动进入白名单托底，并在恢复窗口后自动退出。</p></div>
+                  <label class="compact-switch"><input name="failsafe_enabled" type="checkbox"><i aria-hidden="true"></i><span>启用</span></label>
+                </div>
+                <div class="switch-grid">
+                  <label class="switch-card"><span><strong>启用信任等级</strong><small>A2S → L1，QConnect 门控 → L2，L2 报文识别 STEAMID → L3</small></span><input name="failsafe_trust_mode_enabled" type="checkbox"><i aria-hidden="true"></i></label>
+                </div>
+                <div class="form-grid four-columns">
+                  <label class="field"><span>正常最低等级</span><select name="failsafe_normal_required_level"><option value="1">等级 1</option><option value="2">等级 2</option></select></label>
+                  <label class="field"><span>L1 有效期</span><div class="input-suffix"><input name="failsafe_trust_level1_ttl_seconds" type="number" min="1" step="1"><b>秒</b></div></label>
+                  <label class="field"><span>L2 有效期</span><div class="input-suffix"><input name="failsafe_trust_level2_ttl_seconds" type="number" min="1" step="1"><b>秒</b></div></label>
+                  <label class="field"><span>L3 有效期</span><div class="input-suffix"><input name="failsafe_trust_level3_ttl_seconds" type="number" min="1" step="1"><b>秒</b></div></label>
+                  <label class="field"><span>UDP 进入 / 退出</span><div class="paired-input"><input name="failsafe_udp_enter_pps" type="number" min="0" step="1"><input name="failsafe_udp_exit_pps" type="number" min="0" step="1"></div><small>PPS，0 表示关闭触发器</small></label>
+                  <label class="field"><span>A2S 进入 / 退出</span><div class="paired-input"><input name="failsafe_a2s_enter_pps" type="number" min="0" step="1"><input name="failsafe_a2s_exit_pps" type="number" min="0" step="1"></div></label>
+                  <label class="field"><span>QConnect 进入 / 退出</span><div class="paired-input"><input name="failsafe_qconnect_enter_pps" type="number" min="0" step="1"><input name="failsafe_qconnect_exit_pps" type="number" min="0" step="1"></div></label>
+                  <label class="field"><span>进入 / 恢复持续</span><div class="paired-input"><input name="failsafe_enter_seconds" type="number" min="1" step="1"><input name="failsafe_exit_seconds" type="number" min="1" step="1"></div><small>秒</small></label>
+                </div>
+                <div class="cache-status-list" id="failsafeStatusList"><p class="empty-state">尚无端点托底状态</p></div>
+              </article>
+
+              <article class="panel form-panel" data-config-page="cache">
+                <div class="form-panel-header with-switch">
+                  <span class="section-icon green"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v10H4z"></path><path d="M8 11h8M8 14h5"></path></svg></span>
+                  <div><h2>A2S 查询缓存</h2><p>frontend 是公网入口；probe 是守护进程后续探测的转发器或后端地址。</p></div>
+                  <label class="compact-switch"><input name="cache_enabled" type="checkbox"><i aria-hidden="true"></i><span>启用</span></label>
+                </div>
+                <div class="switch-grid cache-switches">
+                  <label class="switch-card danger-switch"><span><strong>仅回应缓存</strong><small>缓存 miss、过期或不兼容时直接丢弃，不访问后端</small></span><input name="cache_cache_only" type="checkbox"><i aria-hidden="true"></i></label>
+                  <label class="switch-card"><span><strong>客户端 Challenge</strong><small>公网强烈建议保持开启；攻击模式会强制启用</small></span><input name="cache_challenge_required" type="checkbox"><i aria-hidden="true"></i></label>
+                  <label class="switch-card"><span><strong>允许 XDP_TX 回复</strong><small>关闭时只保留过滤与缓存旁路统计</small></span><input name="cache_tx_enabled" type="checkbox"><i aria-hidden="true"></i></label>
+                  <label class="switch-card"><span><strong>主动查询后端</strong><small>按配置周期查询 Probe 地址并更新 XDP 缓存</small></span><input name="cache_active_probe_enabled" type="checkbox"><i aria-hidden="true"></i></label>
+                </div>
+                <div class="form-grid four-columns">
+                  <label class="field"><span>最大并发探测</span><div class="input-suffix"><input name="cache_max_concurrent_probes" type="number" min="1" max="64" step="1" required><b>个</b></div></label>
+                  <label class="field"><span>INFO 周期</span><div class="input-suffix"><input name="cache_info_interval_ms" type="number" min="1" step="1" required><b>ms</b></div></label>
+                  <label class="field"><span>INFO hard TTL</span><div class="input-suffix"><input name="cache_info_hard_ttl_ms" type="number" min="1" step="1" required><b>ms</b></div></label>
+                  <label class="field"><span>PLAYER 周期</span><div class="input-suffix"><input name="cache_player_interval_ms" type="number" min="1" step="1" required><b>ms</b></div></label>
+                  <label class="field"><span>PLAYER hard TTL</span><div class="input-suffix"><input name="cache_player_hard_ttl_ms" type="number" min="1" step="1" required><b>ms</b></div></label>
+                  <label class="field"><span>RULES 周期</span><div class="input-suffix"><input name="cache_rules_interval_ms" type="number" min="1" step="1" required><b>ms</b></div></label>
+                  <label class="field"><span>RULES hard TTL</span><div class="input-suffix"><input name="cache_rules_hard_ttl_ms" type="number" min="1" step="1" required><b>ms</b></div></label>
+                  <label class="field"><span>探测超时</span><div class="input-suffix"><input name="cache_probe_timeout_ms" type="number" min="1" max="5000" step="1" required><b>ms</b></div></label>
+                  <label class="field"><span>全局回复预算</span><div class="input-suffix"><input name="cache_global_reply_bytes_per_sec" type="number" min="1" step="1" required><b>B/s</b></div></label>
+                  <label class="field"><span>单来源回复预算</span><div class="input-suffix"><input name="cache_source_reply_bytes_per_sec" type="number" min="1" step="1" required><b>B/s</b></div></label>
+                </div>
+                <div class="endpoint-heading">
+                  <div><h3>Frontend / Probe 端点</h3><p>最多 256 个；frontend IP + 端口必须唯一。</p></div>
+                  <button class="secondary-button" id="addCacheEndpointButton" type="button">添加端点</button>
+                </div>
+                <div class="endpoint-list" id="cacheEndpointList"></div>
+                <div class="endpoint-heading cache-health-heading">
+                  <div><h3>主动查询状态</h3><p>显示每个 frontend 的 INFO/PLAYER/RULES 最近探测结果。</p></div>
+                  <div class="cache-actions">
+                    <button class="secondary-button" id="refreshCacheButton" type="button">立即查询</button>
+                    <button class="secondary-button danger-text" id="clearCacheButton" type="button">清空缓存</button>
+                  </div>
+                </div>
+                <div class="cache-status-list" id="cacheStatusList"><p class="empty-state">尚未读取主动查询状态</p></div>
+              </article>
+
+              <article class="panel form-panel" data-config-page="protection">
+                <div class="form-panel-header">
+                  <span class="section-icon violet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V9M10 18V5M16 18v-7M22 18H2"></path></svg></span>
+                  <div><h2>通用流量限制</h2><p>设置单来源流量阈值与大包识别标准。</p></div>
+                </div>
+                <div class="form-grid four-columns">
+                  <label class="field">
+                    <span>最大包速率</span>
+                    <div class="input-suffix"><input name="max_packets_per_sec" type="number" min="0" step="1" required><b>PPS</b></div>
+                  </label>
+                  <label class="field">
+                    <span>最大字节速率</span>
+                    <div class="input-suffix"><input name="max_bytes_per_sec" type="number" min="0" step="1" required><b>B/s</b></div>
+                  </label>
+                  <label class="field">
+                    <span>大包最大速率</span>
+                    <div class="input-suffix"><input name="max_large_packets_per_sec" type="number" min="0" step="1" required><b>PPS</b></div>
+                  </label>
+                  <label class="field">
+                    <span>大包判定阈值</span>
+                    <div class="input-suffix"><input name="large_packet_bytes" type="number" min="1" max="65507" step="1" required><b>字节</b></div>
+                  </label>
+                  <label class="field">
+                    <span>异常流量封禁时长</span>
+                    <div class="input-suffix"><input name="rate_ban_seconds" type="number" min="0" max="604800" step="1" required><b>秒</b></div>
+                  </label>
+                </div>
+              </article>
+
+              <article class="panel form-panel" data-config-page="dpi">
+                <div class="form-panel-header with-switch">
+                  <span class="section-icon cyan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"></path></svg></span>
+                  <div><h2>自定义深度包防护</h2><p>匹配 L4 报文（从源端口开始）；最多 8 条规则、32 字节模式、包含模式扫描前 128 字节。?? 表示任意一个字节。</p></div>
+                  <label class="compact-switch"><input name="dpi_enabled" type="checkbox"><i aria-hidden="true"></i><span>启用</span></label>
+                </div>
+                <div class="endpoint-heading"><div><h3>DPI 规则</h3><p>限速均为 1 秒窗口；端口 0 表示整个全局保护范围。</p></div><div class="rule-actions"><button class="secondary-button" id="importDpiButton" type="button">导入</button><button class="secondary-button" id="exportDpiButton" type="button">导出</button><button class="secondary-button" id="addDpiRuleButton" type="button">添加规则</button><input id="importDpiFile" type="file" accept="application/json,.json" hidden></div></div>
+                <div class="endpoint-list" id="dpiRuleList"></div>
+              </article>
+
+              <article class="panel form-panel" data-config-page="dpi">
+                <div class="form-panel-header with-switch">
+                  <span class="section-icon green"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"></path></svg></span>
+                  <div><h2>GeoIP2 国家策略</h2><p>读取 Loyalsoldier Country.mmdb，启用时只在 XDP LPM Trie 查询。优先级低于静态白名单、静态黑名单和临时封禁。</p></div>
+                  <label class="compact-switch"><input name="geoip_enabled" type="checkbox"><i aria-hidden="true"></i><span>启用</span></label>
+                </div>
+                <div class="form-grid four-columns">
+                  <label class="field"><span>模式</span><select name="geoip_mode"><option value="blacklist">黑名单国家</option><option value="whitelist">只允许所选国家</option></select></label>
+                  <label class="field"><span>国家代码</span><input name="geoip_countries" type="text" placeholder="例如 CN, US" autocomplete="off"><small>ISO 3166-1 两字母代码，逗号分隔</small></label>
+                  <label class="field full-on-mobile"><span>Country.mmdb 路径</span><input name="geoip_database_file" type="text" autocomplete="off"><small>默认 /var/lib/linux-filter/geoip2/Country.mmdb；文件无效时禁止启用</small></label>
+                </div>
+                <div class="geoip-download-row">
+                  <button class="secondary-button" id="downloadGeoipButton" type="button">在线下载/更新最新 Country.mmdb</button>
+                  <div><strong id="geoipDatabaseStatus">尚未检查数据库</strong><small id="geoipDatabaseDetail">固定来源：github.com/Loyalsoldier/geoip/releases/latest；在线下载仅写入 /var/lib/linux-filter/geoip2</small></div>
+                </div>
+                <p class="policy-order-note"><strong>实际优先级：</strong>静态白名单直接放行 → 临时黑名单/静态黑名单直接丢弃 → GeoIP2 国家策略 → DPI、A2S、QConnect 与通用限速。Country.mmdb 只在下载和应用配置时解析，逐包不访问文件；启用后每包只增加一次内核 LPM 查询，生产最高性能请选择 Native XDP。</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="view" id="view-capture" data-view="capture">
+            <article class="panel form-panel capture-panel">
+              <div class="form-panel-header">
+                <span class="section-icon cyan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h3l2-5 4 10 2-5h7"></path></svg></span>
+                <div><h2>指定端口实时抓包</h2><p>在 XDP 入口按源端口或目标端口采样 TCP/UDP 元数据，并复制 L4 报文前 128 字节。</p></div>
+              </div>
+              <div class="capture-controls">
+                <label class="field"><span>抓取端口</span><input id="capturePort" type="number" min="1" max="65535" step="1" value="27015"></label>
+                <label class="field"><span>浏览器保留事件</span><input id="captureMaxEvents" type="number" min="100" max="5000" step="100" value="1000"></label>
+                <button class="primary-button" id="startCaptureButton" type="button">开始抓包</button>
+                <button class="secondary-button" id="stopCaptureButton" type="button">停止抓包</button>
+                <button class="secondary-button danger-text" id="clearCaptureButton" type="button">清空列表</button>
+              </div>
+              <div class="capture-filters">
+                <label class="field"><span>搜索报文/IP/端口</span><input id="captureSearch" type="search" placeholder="十六进制、IP、端口或网卡"></label>
+                <label class="field"><span>协议</span><select id="captureProtocol"><option value="">全部</option><option value="udp">UDP</option><option value="tcp">TCP</option></select></label>
+                <label class="field"><span>最小帧长度</span><input id="captureMinLength" type="number" min="0" step="1" placeholder="不限"></label>
+                <label class="field"><span>最大帧长度</span><input id="captureMaxLength" type="number" min="0" step="1" placeholder="不限"></label>
+                <div class="segmented-control" role="group" aria-label="L4 内容显示模式"><button class="is-active" type="button" data-capture-mode="hex">Hex</button><button type="button" data-capture-mode="string">String</button></div>
+              </div>
+              <div class="capture-status"><span id="captureStatusDot" class="status-dot"></span><strong id="captureStatusText">尚未启动</strong><small id="captureStatusDetail">仅显示 IPv4 TCP/UDP 包头元数据</small></div>
+              <div class="capture-table-wrap">
+                <table class="capture-table">
+                  <thead><tr><th>时间</th><th>源</th><th>目标</th><th>协议</th><th>源端口</th><th>目标端口</th><th>Length</th><th>L4 内容</th><th>操作</th></tr></thead>
+                  <tbody id="captureRows"><tr><td colspan="9" class="empty-state">尚无抓包事件</td></tr></tbody>
+                </table>
+              </div>
+            </article>
+          </section>
+
+          <section class="view" id="view-lists" data-view="lists">
+            <div class="list-layout">
+              <article class="panel list-manager">
+                <div class="list-tabs" role="tablist" aria-label="名单类型">
+                  <button class="list-tab is-active" type="button" role="tab" aria-selected="true" data-list-kind="whitelist">
+                    <span class="tab-dot green"></span>白名单 <b id="whitelistCount">0</b>
+                  </button>
+                  <button class="list-tab" type="button" role="tab" aria-selected="false" data-list-kind="blacklist">
+                    <span class="tab-dot red"></span>黑名单 <b id="blacklistCount">0</b>
+                  </button>
+                  <button class="list-tab" type="button" role="tab" aria-selected="false" data-list-kind="qconnect">
+                    <span class="tab-dot blue"></span>门控临时白名单 <b id="tempWhitelistCount">0</b>
+                  </button>
+                  <button class="list-tab" type="button" role="tab" aria-selected="false" data-list-kind="bans">
+                    <span class="tab-dot amber"></span>临时黑名单 <b id="tempBanCount">0</b>
+                  </button>
+                </div>
+
+                <div class="list-content">
+                  <div class="list-heading">
+                    <div><h2 id="listTitle">白名单</h2><p id="listDescription">白名单来源将优先放行，不受常规过滤规则影响。</p></div>
+                    <button class="secondary-button" id="reloadListButton" type="button">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6v5h-5"></path><path d="M19 11a7.5 7.5 0 1 0 .2 3.7"></path></svg>
+                      刷新
+                    </button>
+                    <button class="secondary-button danger-text" id="clearTempWhitelistButton" type="button" hidden>全部清空</button>
+                    <button class="secondary-button danger-text" id="clearTempBansButton" type="button" hidden>清空临时封禁</button>
+                  </div>
+
+                  <form class="cidr-form" id="cidrForm">
+                    <label class="field">
+                      <span>IP 地址或 CIDR 网段</span>
+                      <input id="cidrInput" type="text" placeholder="例如 192.168.1.10 或 10.0.0.0/8" autocomplete="off" maxlength="80" required>
+                    </label>
+                    <button class="primary-button" id="addCidrButton" type="submit">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+                      添加
+                    </button>
+                  </form>
+
+                  <div class="list-table" role="table" aria-label="IP 名单">
+                    <div class="list-table-head" role="row"><span role="columnheader">地址 / 网段</span><span role="columnheader">类型</span><span role="columnheader">操作</span></div>
+                    <div id="listRows" role="rowgroup"></div>
+                  </div>
+                </div>
+              </article>
+
+              <aside class="panel list-help">
+                <span class="help-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 7h.01"></path></svg></span>
+                <h3>名单使用说明</h3>
+                <p>当前版本支持单个 IPv4 地址及 IPv4 CIDR 网段；IPv6 数据面将在下一阶段加入。</p>
+                <ul>
+                  <li><strong>白名单</strong>用于可信来源，拥有最高放行优先级。</li>
+                  <li><strong>黑名单</strong>用于恶意来源，将在入口直接丢弃。</li>
+                  <li><strong>门控临时白名单</strong>由通过 QConnect 门控的来源自动生成，到期自动失效，也可手动撤销。</li>
+                  <li><strong>临时黑名单</strong>显示 XDP 自动封禁的来源、目标端口、剩余时间和触发原因。</li>
+                  <li>变更提交后由服务端立即应用，无需重启过滤引擎。</li>
+                </ul>
+              </aside>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+    <script type="module" src="/app.js?v=12-maxplayers-i18n"></script>
+  </body>
+</html>
